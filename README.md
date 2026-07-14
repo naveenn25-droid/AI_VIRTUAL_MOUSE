@@ -1,217 +1,123 @@
-# Gesture Control Presenter 🎮🖐️
+# 🖱️ AI Virtual Mouse & Multimodal Gesture OS
 
-Control your Google Slides presentations using hand gestures through your laptop camera using Computer Vision and AI.
-
-This project uses:
-
-* OpenCV
-* MediaPipe
-* PyAutoGUI
-
-to detect hand gestures and convert them into presentation controls like:
-
-* Next Slide
-* Previous Slide
-* Start Presentation
-* Exit Presentation
+A futuristic, contactless Human-Computer Interaction (HCI) system that transforms your webcam and voice into a virtual mouse and control interface. Powered by OpenCV, MediaPipe, and PyAutoGUI, this project enables real-time hand-tracking, precise desktop controls, slide automation, and context-aware voice commands.
 
 ---
 
-# 🚀 Features
+## 🚀 Key Features
 
-✅ Control Google Slides using gestures
-✅ Real-time hand tracking using AI
-✅ Works directly from laptop webcam
-✅ No additional hardware required
-✅ Beginner-friendly AI + Computer Vision project
-
----
-
-# 🧠 Gesture Controls
-
-| Gesture          | Action          |
-| ---------------- | --------------- |
-| ✋ Open Palm      | Next Slide      |
-| 🤟 Three Fingers | Previous Slide  |
-| ✌️ Two Fingers   | Start Slideshow |
-| ✊ Fist           | Exit Slideshow  |
+*   **Adaptive Cursor Control**: Real-time cursor tracking with custom velocity-based acceleration profiles (`PRECISION`, `BALANCED`, `FAST`, `EXTREME`) and noise-filtering.
+*   **Physical Mouse Emulation**: Contactless clicking, dragging, and scrolling directly using hand gesture physics.
+*   **Integrated Presentation Mode**: Control Google Slides slideshows, navigate slides, and use an animated virtual laser pointer with automatic idle fading.
+*   **Multimodal Voice Assistant**: Execute spoken commands like application launching, media management, and web searches. Use Air Tap gestures to confirm/cancel actions.
+*   **Interactive HUD**: Graphical Heads-Up Display showing system metrics (FPS, active application tracking, tracking states), active gestures, and voice waveform.
 
 ---
 
-# 🛠️ Technologies Used
+## 🖐️ Gesture Reference Guide
 
-* Python
-* OpenCV
-* MediaPipe
-* PyAutoGUI
+The system operates in two main modes: **Desktop Mode** and **Presentation Mode**.
+
+### 💻 Desktop Mode (System Controls)
+
+| Gesture | Action | Description |
+| :--- | :--- | :--- |
+| **`INDEX_POINT`** (1 Finger Up) | **Move Cursor** | Move cursor smoothly. Features auto-braking and stabilization when holding still. |
+| **`PINCH_INDEX`** (Thumb + Index, <150ms) | **Left Click (Air Tap)** | Emulates a standard left mouse click. |
+| **`PINCH_INDEX`** (Thumb + Index, >150ms) | **Drag & Drop** | Grabs window/item on hold, drags, and drops on release. |
+| **`PINCH_MIDDLE`** (Thumb + Middle) | **Double Click** | Quick double click at the cursor position. |
+| **`PINCH_RING`** (Thumb + Ring) | **Right Click** | Triggers right click context menus. |
+| **`TWO_FINGERS`** (2 Fingers Up / Peace Sign) | **Vertical Scroll** | Locks cursor position and scrolls pages up/down based on hand movement velocity. |
+| **`THUMBS_UP`** (Hold 0.8s) | **Enter Presentation Mode** | Toggles system state from Desktop to Presentation Mode. |
+
+### 📊 Presentation Mode (Google Slides Controls)
+
+| Gesture | Action | Description |
+| :--- | :--- | :--- |
+| **`INDEX_POINT`** (1 Finger Up) | **Virtual Laser Pointer** | Displays an animated virtual laser pointer on the slide, fading out after 2s of inactivity. |
+| **`PINCH_INDEX`** (Thumb + Index) | **Click Links** | Clicks on links/interactive media inside slides. |
+| **`THREE_FINGERS`** (3 Fingers Up) | **Next Slide** | Navigates to the next slide. |
+| **`OPEN_PALM`** (Hold 0.7s) | **Previous Slide** | Navigates back to the previous slide. |
+| **`TWO_FINGERS`** (2 Fingers Up) | **Start Slideshow** | Simulates `F5` key press to launch slide presentation mode. |
+| **`FIST`** (Hold 0.8s) | **Exit Presentation Mode** | Toggles system state back to Desktop Mode. |
+
+### 🎙️ Voice Intent Confirmation Overlay
+
+When a critical voice command is registered, a floating confirmation window appears. Use the following gestures:
+*   **`PINCH_INDEX` (Air Tap)**: **Confirm Action**
+*   **`FIST`**: **Cancel Action**
 
 ---
 
-# 📦 Installation
+## 🗣️ Multimodal Voice Commands
 
-## Step 0 - Ensure Python is installed
+The system features real-time context-aware voice command recognition (available if a microphone and `PyAudio` are present).
 
-For Linux and Mac system, please use `python3` instead of `python` in the commands below </br>
+*   **App Control**: `"Open [App Name]"` or `"Launch [App Name]"` (e.g. Chrome, Notepad).
+*   **Google Search**: `"Search [Query]"` (launches query in default browser).
+*   **Media Control**: `"Play"`, `"Pause"`, `"Next"`, `"Go back"` (adapts automatically for YouTube and Spotify active tabs).
+*   **System Actions**: `"Copy"`, `"Paste"`.
+*   **Destructive Actions**: `"Delete [Target]"` or `"Rename [Target]"` (triggers the on-screen gesture confirmation card).
 
-Check if python is installed and available in your system PATH on VSCode Terminal (Terminal → New Terminal):
-```bash
-python -V
+---
+
+## 🛠️ Installation & Setup
+
+### Prerequisites
+*   **Python**: Version `3.8` to `3.14` (Tested and verified on Windows with Python `3.14`).
+*   **Webcam**: Built-in laptop webcam or external USB camera.
+
+### Step 1: Clone or Navigate to the Project Folder
+```powershell
+cd .\gesture-control-main\
 ```
 
----
-## Step 1 — Download the code
+### Step 2: Set up a Python Virtual Environment
+```powershell
+# Create environment
+python -m venv .venv
 
-```bash
-https://github.com/shivam-kotwalia/gesture-control/archive/refs/heads/main.zip
+# Activate environment (PowerShell)
+.\.venv\Scripts\Activate.ps1
 ```
 
----
-
-## Step 2 — Install Dependencies
-
-```bash
-python -m pip install -r requirements.txt
+### Step 3: Install Required Dependencies
+```powershell
+pip install -r requirements.txt
 ```
+> ⚠️ **Note**: `PyAudio` requires local C++ Build Tools compilation on Windows. If it fails to install, the other requirements will install successfully. The Voice Assistant will disable itself gracefully while keeping all Gesture controls fully operational.
 
-## Step 3 — Download Hand Landmarker Model
-
-```bash
+### Step 4: Run the Model Verification Script
+This downloads the official Google MediaPipe hand landmark tracking model:
+```powershell
 python setup_models.py
 ```
 
 ---
 
-# ▶️ Run the App
+## ▶️ Running the App
 
-```bash
+The project contains two versions:
+
+### 1. Basic Gesture App (Simple controls)
+Ideal for lightweight presentation slides or basic click testing:
+```powershell
 python main.py
 ```
 
----
-
-# 💻 macOS Permission Setup
-
-For keyboard control to work on macOS:
-
-Go to:
-
-System Settings → Privacy & Security
-
-Enable permissions for:
-
-* Accessibility
-* Input Monitoring
-
-Allow access for:
-
-* Terminal
-  OR
-* VS Code
-  OR
-* PyCharm
-
-Without these permissions, the app cannot control Google Slides.
-
----
-
-# 🎯 How to Use
-
-1. Open Google Slides in Chrome
-2. Start slideshow mode
-3. Run the Python application
-4. Show gestures in front of webcam
-5. Control slides hands-free
-
----
-
-# 📂 Project Structure
-
-```bash
-gesture-control/
-│
-├── .gitignore
-├── main.py
-├── README.md
-├── requirements.txt
-├── setup_models.py
-└── models/
-    └── hand_landmarker.task
+### 2. Advanced AI Multimodal OS (Full Features)
+Launches the full cursor engine, advanced gestures, HUD display, and voice integrations:
+```powershell
+python main_advanced.py
 ```
+*   **Exit**: Press **`q`** inside the camera preview window.
+*   **Diagnostics**: Press **`d`** in the window to dump system health logs to your terminal.
 
 ---
 
-# 📜 requirements.txt
-
-```txt
-mediapipe==0.10.35
-opencv-python>=4.8.0
-pyautogui>=0.9.54
-```
-
----
-
-# 🧩 How It Works
-
-The application:
-
-1. Captures webcam feed using OpenCV
-2. Detects hand landmarks using MediaPipe
-3. Identifies finger positions
-4. Maps gestures to keyboard shortcuts
-5. Uses PyAutoGUI to control Google Slides
-
----
-
-# 🔮 Future Improvements
-
-* Swipe gesture recognition
-* Gesture-based laser pointer
-* Volume control
-* Zoom gestures
-* AI-powered custom gesture training
-* Multi-hand support
-
----
-
-# 🎓 Learning Outcomes
-
-This project helps students understand:
-
-* Computer Vision
-* AI-based gesture recognition
-* Human Computer Interaction (HCI)
-* Real-time webcam processing
-* Automation using Python
-
----
-
-# 📸 Demo Idea
-
-Use this project during:
-
-* AI Workshops
-* Hackathons
-* College Tech Fests
-* Computer Vision Sessions
-* Smart Classroom Demonstrations
-
----
-
-# ⚠️ Notes
-
-* Ensure good lighting conditions
-* Keep hand visible to webcam
-* Avoid cluttered backgrounds for better detection
-* Works best at moderate camera distance
-
----
-
-# Live MediaPipe 
-![MediaPipe Hand Tracking Demo](https://google-ai-edge.github.io/mediapipe-samples-web/#/vision/hand_landmarker)
-![Google AI Media Pipe] (https://ai.google.dev/edge/mediapipe/solutions/guide)
-
----
-
-# 👨‍💻 Built With AI + Computer Vision
-
-A futuristic interaction system powered by hand tracking and real-time gesture recognition.
+## ⚙️ Configuration & Fine-Tuning
+You can customize the gesture triggers, sensitivity, and behaviors in [`core/config.py`](file:///C:/gusture%20control%20ai/gesture-control-main/core/config.py):
+*   `CURSOR_PROFILE`: Choose between `PRECISION`, `BALANCED`, `FAST`, or `EXTREME`.
+*   `PINCH_THRESHOLD`: Adjusts pinch distance sensitivities.
+*   `ACTIVE_LEFT_MARGIN` to `ACTIVE_BOTTOM_MARGIN`: Configures the virtual interaction box, ignoring hand movements near camera borders.
+*   `SCROLL_SENSITIVITY` and `SCROLL_DEADZONE_PX`: Adjusts scrolling speed and stability.
